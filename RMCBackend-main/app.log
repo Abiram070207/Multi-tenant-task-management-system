@@ -1,0 +1,90 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/sidharth/.m2/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.rmc.hospital:hospital-erp-backend >----------------
+[INFO] Building RMCBackend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.0:run (default-cli) > test-compile @ hospital-erp-backend >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ hospital-erp-backend ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ hospital-erp-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 17] to target/classes
+[INFO] /home/sidharth/development/RMC/RMCBackend/src/main/java/com/rmc/hospital/controller/DoctorController.java: /home/sidharth/development/RMC/RMCBackend/src/main/java/com/rmc/hospital/controller/DoctorController.java uses unchecked or unsafe operations.
+[INFO] /home/sidharth/development/RMC/RMCBackend/src/main/java/com/rmc/hospital/controller/DoctorController.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hospital-erp-backend ---
+[INFO] skip non existing resourceDirectory /home/sidharth/development/RMC/RMCBackend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ hospital-erp-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] <<< spring-boot:4.0.0:run (default-cli) < test-compile @ hospital-erp-backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.0:run (default-cli) @ hospital-erp-backend ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-02-28T12:25:22.008+05:30  INFO 13473 --- [RMCBackend] [           main] com.rmc.hospital.RmcBackendApplication   : Starting RmcBackendApplication using Java 25.0.2 with PID 13473 (/home/sidharth/development/RMC/RMCBackend/target/classes started by sidharth in /home/sidharth/development/RMC/RMCBackend)
+2026-02-28T12:25:22.010+05:30  INFO 13473 --- [RMCBackend] [           main] com.rmc.hospital.RmcBackendApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-02-28T12:25:22.449+05:30  INFO 13473 --- [RMCBackend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-28T12:25:22.499+05:30  INFO 13473 --- [RMCBackend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 8 JPA repository interfaces.
+2026-02-28T12:25:22.822+05:30  INFO 13473 --- [RMCBackend] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-02-28T12:25:22.830+05:30  INFO 13473 --- [RMCBackend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-28T12:25:22.830+05:30  INFO 13473 --- [RMCBackend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-02-28T12:25:22.859+05:30  INFO 13473 --- [RMCBackend] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 817 ms
+2026-02-28T12:25:22.969+05:30  INFO 13473 --- [RMCBackend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-28T12:25:22.995+05:30  INFO 13473 --- [RMCBackend] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-02-28T12:25:23.263+05:30  INFO 13473 --- [RMCBackend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-28T12:25:23.281+05:30  INFO 13473 --- [RMCBackend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-28T12:25:23.513+05:30  INFO 13473 --- [RMCBackend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7509226c
+2026-02-28T12:25:23.514+05:30  INFO 13473 --- [RMCBackend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-28T12:25:23.529+05:30  WARN 13473 --- [RMCBackend] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-28T12:25:23.542+05:30  INFO 13473 --- [RMCBackend] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/hospital_erp]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.11
+	Default catalog/schema: hospital_erp/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-28T12:25:24.299+05:30  INFO 13473 --- [RMCBackend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-28T12:25:24.373+05:30  INFO 13473 --- [RMCBackend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-28T12:25:24.434+05:30  INFO 13473 --- [RMCBackend] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-28T12:25:25.211+05:30  WARN 13473 --- [RMCBackend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-28T12:25:25.269+05:30  WARN 13473 --- [RMCBackend] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 0eb487c1-efb2-4e8c-a499-083216131bf5
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-28T12:25:25.274+05:30  INFO 13473 --- [RMCBackend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-28T12:25:25.549+05:30  INFO 13473 --- [RMCBackend] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-02-28T12:25:25.554+05:30  INFO 13473 --- [RMCBackend] [           main] com.rmc.hospital.RmcBackendApplication   : Started RmcBackendApplication in 3.823 seconds (process running for 4.045)
+2026-02-28T12:25:46.921+05:30  INFO 13473 --- [RMCBackend] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-28T12:25:46.923+05:30  INFO 13473 --- [RMCBackend] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-02-28T12:25:46.928+05:30  INFO 13473 --- [RMCBackend] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-28T12:25:46.930+05:30  INFO 13473 --- [RMCBackend] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-02-28T12:25:46.934+05:30  INFO 13473 --- [RMCBackend] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
