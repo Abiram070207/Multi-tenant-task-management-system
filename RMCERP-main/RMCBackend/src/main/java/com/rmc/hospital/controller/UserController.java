@@ -2,6 +2,7 @@ package com.rmc.hospital.controller;
 
 import com.rmc.hospital.entity.User;
 import com.rmc.hospital.repository.UserRepository;
+import com.rmc.hospital.repository.TenantRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,9 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private TenantRepository tenantRepository;
 
     @GetMapping
     public List<User> getAllUsers() {
@@ -56,7 +60,6 @@ public class UserController {
         return ResponseEntity.ok().build();
     }
 
-    // LOGIN ENDPOINT — NOW 100% WORKING
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
         String username = credentials.get("username");
@@ -67,9 +70,19 @@ public class UserController {
                 .map(user -> {
                     String decodedPassword = new String(Base64.getDecoder().decode(user.getPassword()));
                     if (password.equals(decodedPassword)) {
-                        Map<String, String> response = new HashMap<>();
+                        Map<String, Object> response = new HashMap<>();
                         response.put("role", user.getRole());
                         response.put("name", user.getFullName());
+                        response.put("username", user.getUsername());
+                        response.put("tenantId", user.getTenantId());
+
+                        // Fetch tenant branding info
+                        tenantRepository.findById(user.getTenantId()).ifPresent(t -> {
+                            response.put("tenantName", t.getName());
+                            response.put("tenantLogo", t.getLogoUrl());
+                            response.put("tenantColor", t.getPrimaryColor());
+                        });
+
                         return ResponseEntity.ok(response);
                     }
                     return ResponseEntity.status(401)
@@ -79,9 +92,6 @@ public class UserController {
                         .body(Map.of("error", "Invalid username or account disabled")));
     }
 
-    // -----------------------------------------------------------------
-    // NEW: GET /api/users/doctors  →  [{id, name, username, department, roomNumber, block}]
-    // -----------------------------------------------------------------
     @GetMapping("/doctors")
     public ResponseEntity<List<Map<String, Object>>> getDoctors() {
         List<User> doctors = userRepository.findByRoleAndActiveTrue("DOCTOR");

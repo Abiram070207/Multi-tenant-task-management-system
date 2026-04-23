@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { visitService, userService } from '../services';
 import { format, parseISO, isSameDay, startOfDay } from 'date-fns';
-import rmcLogo from '../assets/rmc_logo.png';
 
 const MedicalPattern = () => (
   <svg className="position-absolute end-0 bottom-0 opacity-05" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -116,8 +115,12 @@ const Dashboard = () => {
           </p>
         </div>
         <div className="d-none d-md-block text-end">
-           <img src={rmcLogo} alt="RMC Logo" style={{ maxHeight: '50px' }} className="mb-1" />
-           <div className="small text-muted fw-semibold">HOSPITAL ERP PORTAL</div>
+           {user?.tenantLogo ? (
+             <img src={user.tenantLogo} alt="Tenant Logo" style={{ maxHeight: '50px' }} className="mb-1" />
+           ) : (
+             <i className="bi bi-hospital text-primary fs-2 mb-1"></i>
+           )}
+           <div className="small text-muted fw-semibold">{user?.tenantName || 'HOSPITAL ERP PORTAL'}</div>
         </div>
       </div>
 

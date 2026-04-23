@@ -6,7 +6,7 @@ import lombok.Data;
 @Entity
 @Table(name = "medicines")
 @Data
-public class Medicine {
+public class Medicine extends BaseTenantEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

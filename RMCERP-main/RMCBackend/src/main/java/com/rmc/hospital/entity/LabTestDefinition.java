@@ -6,7 +6,7 @@ import lombok.Data;
 @Entity
 @Table(name = "lab_test_definitions")
 @Data
-public class LabTestDefinition {
+public class LabTestDefinition extends BaseTenantEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

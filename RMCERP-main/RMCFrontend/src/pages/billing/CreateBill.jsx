@@ -127,7 +127,7 @@ const CreateBill = () => {
                     value={formik.values.uhid}
                     onChange={handleUhidChange}
                     required
-                    placeholder="Enter UHID (e.g., RMC-00001)"
+                    placeholder="Enter UHID (e.g., UHID-00001)"
                   />
                 </div>
                 {isLoadingRecs && <small className="text-primary mt-1"><span className="spinner-border spinner-border-sm me-1"></span>Checking for pending doctor orders...</small>}

@@ -18,9 +18,20 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
-    setUser(currentUser);
+    if (currentUser) {
+      setUser(currentUser);
+      applyTheme(currentUser.tenantColor);
+    }
     setLoading(false);
   }, []);
+
+  const applyTheme = (color) => {
+    if (color) {
+      document.documentElement.style.setProperty('--primary-color', color);
+    } else {
+      document.documentElement.style.setProperty('--primary-color', '#0d6efd'); // Default blue
+    }
+  };
 
   const login = async (username, password) => {
     try {
@@ -29,10 +40,17 @@ export const AuthProvider = ({ children }) => {
         username,
         role: data.role,
         name: data.name,
+        tenantId: data.tenantId,
+        tenantName: data.tenantName,
+        tenantLogo: data.tenantLogo,
+        tenantColor: data.tenantColor
       };
+      
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
-      toast.success(`Welcome, ${data.name}!`);
+      applyTheme(data.tenantColor);
+      
+      toast.success(`Welcome to ${data.tenantName || 'Hospital ERP'}, ${data.name}!`);
       return { success: true };
     } catch (error) {
       const message = error.response?.data?.error || 'Login failed. Please check your credentials.';
@@ -44,6 +62,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     authService.logout();
     setUser(null);
+    document.documentElement.style.removeProperty('--primary-color');
     toast.success('Logged out successfully');
   };
 

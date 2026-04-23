@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Formik, Form, Field } from 'formik';
-import rmcLogo from '../assets/rmc_logo.png';
-import rmcLogoWhite from '../assets/rmc_logo_white.png';
 import MedicalIllustration from '../components/MedicalIllustration';
 
 const Login = () => {
@@ -33,7 +31,9 @@ const Login = () => {
         {/* Left Side: Illustration & Branding */}
         <div className="login-side-image">
           <div className="text-center z-1">
-            <img src={rmcLogoWhite} alt="RMC Logo" className="img-fluid mb-4" style={{ maxHeight: '120px' }} />
+            <div className="mb-4">
+              <i className="bi bi-hospital text-white" style={{ fontSize: '4rem' }}></i>
+            </div>
             <h2 className="fw-bold mb-4">Hospital Management Redefined</h2>
             <div style={{ maxWidth: '400px', margin: '0 auto' }}>
               <MedicalIllustration />
@@ -45,7 +45,7 @@ const Login = () => {
         {/* Right Side: Login Form */}
         <div className="login-form-side">
           <div className="mb-5 text-center d-lg-none">
-             <img src={rmcLogo} alt="RMC Logo" className="img-fluid" style={{ maxHeight: '80px' }} />
+             <i className="bi bi-hospital text-primary" style={{ fontSize: '3rem' }}></i>
           </div>
           
           <div className="mb-4">
@@ -110,15 +110,15 @@ const Login = () => {
                 </button>
 
                 <div className="p-3 bg-light rounded-3 text-center">
-                  <span className="text-muted small d-block mb-1">Demo Credentials</span>
-                  <code className="fw-bold text-primary">admin / password</code>
+                  <span className="text-muted small d-block mb-1">Secure Multi-Tenant Access</span>
+                  <p className="small text-muted mb-0">Enter your institution credentials to proceed.</p>
                 </div>
               </Form>
             )}
           </Formik>
 
           <div className="mt-auto pt-4 text-center">
-            <p className="text-muted small mb-0">&copy; {new Date().getFullYear()} RMC Hospital. All rights reserved.</p>
+            <p className="text-muted small mb-0">&copy; {new Date().getFullYear()} Hospital ERP. All rights reserved.</p>
           </div>
         </div>
       </div>

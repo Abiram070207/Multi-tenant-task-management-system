@@ -11,7 +11,7 @@ import java.util.List;
 @Entity
 @Table(name = "patients", uniqueConstraints = @UniqueConstraint(columnNames = "uhid"))
 @Data
-public class Patient {
+public class Patient extends BaseTenantEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

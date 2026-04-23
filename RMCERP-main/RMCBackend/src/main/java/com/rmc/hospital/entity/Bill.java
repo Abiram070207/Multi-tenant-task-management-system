@@ -10,7 +10,7 @@ import java.util.List;
 @Entity
 @Table(name = "bills")
 @Data
-public class Bill {
+public class Bill extends BaseTenantEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

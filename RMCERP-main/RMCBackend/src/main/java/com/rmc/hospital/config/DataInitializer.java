@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Base64;
+import java.util.Optional;
 
 @Configuration
 public class DataInitializer {
@@ -16,111 +17,98 @@ public class DataInitializer {
                                      WardRepository wardRepository, 
                                      BedRepository bedRepository,
                                      MedicineRepository medicineRepository,
-                                     LabTestDefinitionRepository labTestRepo) {
+                                     LabTestDefinitionRepository labTestRepo,
+                                     TenantRepository tenantRepository) {
         return args -> {
-            if (userRepository.findByUsername("admin").isEmpty()) {
-                User admin = new User();
-                admin.setUsername("admin");
-                admin.setPassword(Base64.getEncoder().encodeToString("admin123".getBytes()));
-                admin.setFullName("Administrator");
-                admin.setRole("ADMIN");
-                userRepository.save(admin);
-            }
+            // 1. Create Tenants
+            Tenant t1 = createTenantIfNotExist(tenantRepository, "Rajalakshmi Medical College", "rmc", "#2c3e50");
+            Tenant t2 = createTenantIfNotExist(tenantRepository, "General Hospital", "general", "#16a085");
 
-            // Cleanup existing doctor names if they have Dr. prefix
-            userRepository.findAll().stream()
-                .filter(u -> "DOCTOR".equals(u.getRole()))
-                .forEach(u -> {
-                    String oldName = u.getFullName();
-                    if (oldName.startsWith("Dr. ") || oldName.startsWith("Dr ")) {
-                        u.setFullName(oldName.replace("Dr. ", "").replace("Dr ", ""));
-                        userRepository.save(u);
-                    }
-                });
+            Long rmcId = t1.getId();
+            Long generalId = t2.getId();
 
-            createDoctorIfNotExist(userRepository, "drsmith", "John Smith", "Cardiology", "101", "A-Block");
-            createDoctorIfNotExist(userRepository, "drjones", "Sarah Jones", "Pediatrics", "202", "B-Block");
-            createDoctorIfNotExist(userRepository, "drwilliams", "Robert Williams", "Orthopedics", "303", "C-Block");
-            createDoctorIfNotExist(userRepository, "drbrown", "Michael Brown", "Neurology", "404", "D-Block");
-            createDoctorIfNotExist(userRepository, "drdavis", "Emily Davis", "Dermatology", "505", "B-Block");
-            createDoctorIfNotExist(userRepository, "drmiller", "David Miller", "ENT", "102", "A-Block");
-            createDoctorIfNotExist(userRepository, "drwilson", "Sarah Wilson", "Gynaecology", "205", "C-Block");
+            // 2. Create Admin Users
+            createAdminIfNotExist(userRepository, "admin", "System Administrator", rmcId);
+            createAdminIfNotExist(userRepository, "genadmin", "General Admin", generalId);
 
-            // --- Ward & Bed Sample Data ---
+            // 3. Create Doctors for RMC
+            createDoctorIfNotExist(userRepository, "drsmith", "John Smith", "Cardiology", "101", "A-Block", rmcId);
+            createDoctorIfNotExist(userRepository, "drjones", "Sarah Jones", "Pediatrics", "202", "B-Block", rmcId);
+            
+            // 4. Create Doctors for General
+            createDoctorIfNotExist(userRepository, "drbrown", "Michael Brown", "Neurology", "404", "D-Block", generalId);
+
+            // 5. Ward & Bed Sample Data for RMC
             if (wardRepository.count() == 0) {
-                createWardWithBeds(wardRepository, bedRepository, "General Ward A", "General", 10);
-                createWardWithBeds(wardRepository, bedRepository, "General Ward B", "General", 10);
-                createWardWithBeds(wardRepository, bedRepository, "Semi-Private Ward", "Semi-Private", 6);
-                createWardWithBeds(wardRepository, bedRepository, "Private Room 101", "Private", 1);
-                createWardWithBeds(wardRepository, bedRepository, "Private Room 102", "Private", 1);
-                createWardWithBeds(wardRepository, bedRepository, "ICU", "Critical Care", 5);
-                createWardWithBeds(wardRepository, bedRepository, "NICU", "Critical Care", 4);
-                createWardWithBeds(wardRepository, bedRepository, "Post-OP Ward", "Specialty", 8);
-                createWardWithBeds(wardRepository, bedRepository, "Emergency", "Critical Care", 8);
-                createWardWithBeds(wardRepository, bedRepository, "Maternity Ward", "Specialty", 6);
+                createWardWithBeds(wardRepository, bedRepository, "General Ward A", "General", 5, rmcId);
+                createWardWithBeds(wardRepository, bedRepository, "ICU", "Critical Care", 2, rmcId);
+                
+                // Ward for General
+                createWardWithBeds(wardRepository, bedRepository, "Emergency", "Critical Care", 3, generalId);
             }
 
-            // --- Medicine Sample Data ---
+            // 6. Medicine Sample Data
             if (medicineRepository.count() == 0) {
-                createMedicine(medicineRepository, "Paracetamol 500mg", "Tablet", 1000, 5.0);
-                createMedicine(medicineRepository, "Amoxicillin 250mg", "Capsule", 500, 15.0);
-                createMedicine(medicineRepository, "Cough Syrup", "Syrup", 100, 45.0);
-                createMedicine(medicineRepository, "Cetirizine 10mg", "Tablet", 800, 8.0);
-                createMedicine(medicineRepository, "Ibuprofen 400mg", "Tablet", 600, 12.0);
-                createMedicine(medicineRepository, "Metformin 500mg", "Tablet", 1200, 10.0);
-                createMedicine(medicineRepository, "Amlodipine 5mg", "Tablet", 900, 18.0);
-                createMedicine(medicineRepository, "Omeprazole 20mg", "Capsule", 750, 22.0);
-                createMedicine(medicineRepository, "Azithromycin 500mg", "Tablet", 300, 65.0);
-                createMedicine(medicineRepository, "Vitamin C 1000mg", "Effervescent", 400, 35.0);
-                createMedicine(medicineRepository, "Pantoprazole 40mg", "Tablet", 1500, 12.0);
-                createMedicine(medicineRepository, "Digoxin 0.25mg", "Tablet", 200, 25.0);
-                createMedicine(medicineRepository, "Furosemide 40mg", "Tablet", 500, 7.0);
-                createMedicine(medicineRepository, "Atorvastatin 10mg", "Tablet", 1000, 14.0);
-                createMedicine(medicineRepository, "Metoprolol 25mg", "Tablet", 800, 9.0);
+                createMedicine(medicineRepository, "Paracetamol 500mg", "Tablet", 1000, 5.0, rmcId);
+                createMedicine(medicineRepository, "Amoxicillin 250mg", "Capsule", 500, 15.0, rmcId);
+                
+                createMedicine(medicineRepository, "Ibuprofen 400mg", "Tablet", 300, 12.0, generalId);
             }
 
-            // --- Lab Test Sample Data ---
+            // 7. Lab Test Sample Data
             if (labTestRepo.count() == 0) {
-                createLabTest(labTestRepo, "Complete Blood Count (CBC)", 450.0, "Blood");
-                createLabTest(labTestRepo, "Blood Sugar (Fasting)", 120.0, "Blood");
-                createLabTest(labTestRepo, "Lipid Profile", 850.0, "Blood");
-                createLabTest(labTestRepo, "Liver Function Test (LFT)", 750.0, "Blood");
-                createLabTest(labTestRepo, "Kidney Function Test (KFT)", 800.0, "Blood");
-                createLabTest(labTestRepo, "Thyroid Profile (T3, T4, TSH)", 950.0, "Blood");
-                createLabTest(labTestRepo, "Urine Routine & Microscopy", 250.0, "Urine");
-                createLabTest(labTestRepo, "X-Ray Chest PA View", 600.0, "Radiology");
-                createLabTest(labTestRepo, "ECG", 350.0, "Cardiology");
-                createLabTest(labTestRepo, "Ultrasound Abdomen", 1200.0, "Radiology");
-                createLabTest(labTestRepo, "HBA1C", 550.0, "Blood");
-                createLabTest(labTestRepo, "Vitamin D3", 1500.0, "Blood");
-                createLabTest(labTestRepo, "Vitamin B12", 1200.0, "Blood");
-                createLabTest(labTestRepo, "CRP", 400.0, "Blood");
-                createLabTest(labTestRepo, "D-Dimer", 1800.0, "Blood");
+                createLabTest(labTestRepo, "Complete Blood Count (CBC)", 450.0, "Blood", rmcId);
+                createLabTest(labTestRepo, "Blood Sugar", 120.0, "Blood", generalId);
             }
         };
     }
 
-    private void createMedicine(MedicineRepository repo, String name, String type, int qty, double price) {
+    private Tenant createTenantIfNotExist(TenantRepository repo, String name, String slug, String color) {
+        return repo.findBySlug(slug).orElseGet(() -> {
+            Tenant t = new Tenant();
+            t.setName(name);
+            t.setSlug(slug);
+            t.setPrimaryColor(color);
+            return repo.save(t);
+        });
+    }
+
+    private void createAdminIfNotExist(UserRepository repo, String username, String name, Long tenantId) {
+        if (repo.findByUsername(username).isEmpty()) {
+            User admin = new User();
+            admin.setUsername(username);
+            admin.setPassword(Base64.getEncoder().encodeToString("admin".getBytes()));
+            admin.setFullName(name);
+            admin.setRole("ADMIN");
+            admin.setTenantId(tenantId);
+            repo.save(admin);
+        }
+    }
+
+    private void createMedicine(MedicineRepository repo, String name, String type, int qty, double price, Long tenantId) {
         Medicine m = new Medicine();
         m.setName(name);
         m.setType(type);
         m.setStockQuantity(qty);
         m.setPrice(price);
+        m.setTenantId(tenantId);
         repo.save(m);
     }
 
-    private void createLabTest(LabTestDefinitionRepository repo, String name, double price, String cat) {
+    private void createLabTest(LabTestDefinitionRepository repo, String name, double price, String cat, Long tenantId) {
         LabTestDefinition t = new LabTestDefinition();
         t.setName(name);
         t.setPrice(price);
         t.setCategory(cat);
+        t.setTenantId(tenantId);
         repo.save(t);
     }
 
-    private void createWardWithBeds(WardRepository wardRepo, BedRepository bedRepo, String name, String category, int bedCount) {
+    private void createWardWithBeds(WardRepository wardRepo, BedRepository bedRepo, String name, String category, int bedCount, Long tenantId) {
         Ward ward = new Ward();
         ward.setName(name);
         ward.setCategory(category);
+        ward.setTenantId(tenantId);
         final Ward savedWard = wardRepo.save(ward);
 
         for (int i = 1; i <= bedCount; i++) {
@@ -128,11 +116,12 @@ public class DataInitializer {
             bed.setBedNumber(name.split(" ")[0].charAt(0) + "-" + String.format("%02d", i));
             bed.setAvailable(true);
             bed.setWard(savedWard);
+            bed.setTenantId(tenantId);
             bedRepo.save(bed);
         }
     }
 
-    private void createDoctorIfNotExist(UserRepository userRepository, String username, String fullName, String dept, String room, String block) {
+    private void createDoctorIfNotExist(UserRepository userRepository, String username, String fullName, String dept, String room, String block, Long tenantId) {
         if (userRepository.findByUsername(username).isEmpty()) {
             User doctor = new User();
             doctor.setUsername(username);
@@ -142,6 +131,7 @@ public class DataInitializer {
             doctor.setDepartment(dept);
             doctor.setRoomNumber(room);
             doctor.setBlock(block);
+            doctor.setTenantId(tenantId);
             userRepository.save(doctor);
         }
     }

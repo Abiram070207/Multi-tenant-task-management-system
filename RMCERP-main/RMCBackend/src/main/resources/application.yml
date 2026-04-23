@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/hospital_erp
     username: postgres
-    password: sidharth
+    password: Abiram@07
     driver-class-name: org.postgresql.Driver
 
   jpa:

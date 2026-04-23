@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "doctor_recommendations")
 @Data
-public class DoctorRecommendation {
+public class DoctorRecommendation extends BaseTenantEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

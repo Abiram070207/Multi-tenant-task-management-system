@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import rmcLogoWhite from '../assets/rmc_logo_white.png';
 
 const Layout = () => {
   const { user, logout, hasRole } = useAuth();
@@ -93,8 +92,17 @@ const Layout = () => {
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'show' : ''}`}>
         <div className="sidebar-header text-center">
-          <img src={rmcLogoWhite} alt="RMC Logo" className="img-fluid mb-2" style={{ maxHeight: '80px' }} />
-          <p className="mb-0 small text-white-50">ERP System</p>
+          {user?.tenantLogo ? (
+            <img src={user.tenantLogo} alt="Logo" className="img-fluid mb-2" style={{ maxHeight: '80px' }} />
+          ) : (
+            <div className="mb-2">
+              <i className="bi bi-hospital text-white" style={{ fontSize: '2.5rem' }}></i>
+            </div>
+          )}
+          <h5 className="mb-0 text-white truncate-text px-2" title={user?.tenantName}>
+            {user?.tenantName || 'Hospital ERP'}
+          </h5>
+          <p className="mb-0 small text-white-50">SaaS Management</p>
         </div>
 
         <nav className="sidebar-menu">
@@ -150,7 +158,7 @@ const Layout = () => {
 
           <div className="header-right">
             <div className="user-info">
-              <div className="user-avatar">
+              <div className="user-avatar text-white" style={{ background: 'var(--primary-color)' }}>
                 {user?.name?.charAt(0) || 'U'}
               </div>
               <div className="user-details">
